@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>화학 반응식 계수 맞추기 퀴즈</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 20px; }
+        .pool { border: 2px dashed #aaa; padding: 15px; margin-bottom: 20px; display: flex; justify-content: center; gap: 10px; }
+        .box-container { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 30px; }
+        .slot { border: 2px solid #333; width: 120px; height: 60px; display: flex; align-items: center; justify-content: center; position: relative; }
+        .coefficient { width: 40px; text-align: center; font-size: 1.2em; }
+        .drag-item { cursor: grab; background: #e0f7fa; padding: 10px; border: 1px solid #00acc1; border-radius: 5px; }
+        #feedback { font-size: 50px; font-weight: bold; margin-top: 20px; }
+        .correct { color: red; }
+        .wrong { color: blue; }
+    </style>
+</head>
+<body>
+
+    <h1>화학 반응식 완성하기</h1>
+    
+    <div class="pool" id="pool">
+        <div class="drag-item" draggable="true" ondragstart="drag(event)" id="H2">H2</div>
+        <div class="drag-item" draggable="true" ondragstart="drag(event)" id="O2">O2</div>
+        <div class="drag-item" draggable="true" ondragstart="drag(event)" id="H2O">H2O</div>
+    </div>
+
+    <div class="box-container">
+        <input type="number" class="coefficient" id="c1" value="1" min="1">
+        <div class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div> +
+        <input type="number" class="coefficient" id="c2" value="1" min="1">
+        <div class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div> →
+        <input type="number" class="coefficient" id="c3" value="1" min="1">
+        <div class="slot" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+    </div>
+
+    <button onclick="checkAnswer()" style="margin-top:20px; padding: 10px 20px;">정답 확인</button>
+    <div id="feedback"></div>
+
+    <script>
+        function allowDrop(ev) { ev.preventDefault(); }
+        function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
+        function drop(ev) {
+            ev.preventDefault();
+            var data = ev.dataTransfer.getData("text");
+            ev.target.innerHTML = document.getElementById(data).innerHTML;
+        }
+
+        function checkAnswer() {
+            // 예시 로직: 2H2 + 1O2 -> 2H2O
+            const c1 = document.getElementById('c1').value;
+            const c2 = document.getElementById('c2').value;
+            const c3 = document.getElementById('c3').value;
+            
+            // 실제 구현 시 각 슬롯에 들어간 분자식과 계수를 비교하는 로직 추가
+            if(c1 == 2 && c2 == 1 && c3 == 2) {
+                document.getElementById('feedback').innerHTML = "⭕ 딩동댕!";
+                document.getElementById('feedback').className = "correct";
+            } else {
+                document.getElementById('feedback').innerHTML = "❌ 틀렸습니다!";
+                document.getElementById('feedback').className = "wrong";
+            }
+        }
+    </script>
+</body>
+</html>
